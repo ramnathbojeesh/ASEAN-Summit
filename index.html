@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASEAN Summit 2026 — Media Intelligence Dashboard | Philippines Government</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Philippines Government Blue */
+    --ph-blue: #0038A8;
+    --ph-blue-dark: #002580;
+    --ph-blue-mid: #0050cc;
+    --ph-blue-light: #d0deff;
+    --ph-blue-bg: #eef2ff;
+    /* Philippines Government Red */
+    --ph-red: #CE1126;
+    --ph-red-pale: #fde8eb;
+    /* Philippines Government Gold */
+    --ph-gold: #FCD116;
+    --ph-gold-dark: #d4af00;
+    /* ASEAN accent */
+    --asean-blue: #004B8D;
+    --asean-gold: #F5C400;
+    /* RAG */
+    --red: #d0021b;
+    --red-pale: #fde8ea;
+    --amber: #b36000;
+    --amber-pale: #fff3cd;
+    --green: #1a7a4a;
+    --green-pale: #e6f4ed;
+    /* Neutral */
+    --ink: #1a1a1a;
+    --ink-mid: #555;
+    --ink-light: #777;
+    --border: #dde3f0;
+    --bg-page: #f4f6fb;
+    --bg-white: #ffffff;
+    font-family: 'Inter', Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-page);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  /* ─── TOP UTILITY BAR ─── */
+  .utility-bar {
+    background: #1a1a1a;
+    color: #ccc;
+    font-size: 11px;
+    padding: 6px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .utility-bar .left { display: flex; align-items: center; gap: 10px; }
+  .utility-bar .flag { font-size: 16px; }
+  .utility-bar .dept { color: #fff; font-weight: 600; font-size: 12px; }
+  .util-pill {
+    background: #333;
+    color: #ddd;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .util-pill.classified { background: #8b0000; color: #ffd; }
+  .util-pill.live { background: var(--ph-red); color: #fff; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #001a6e 0%, #0038A8 40%, #002d87 70%, #5a0080 100%);
+    color: #fff;
+    padding: 36px 32px 0 32px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .hero-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ph-seal {
+    width: 52px;
+    height: 52px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .hero-logo-text .org { font-size: 11px; opacity: 0.75; letter-spacing: 0.1em; text-transform: uppercase; }
+  .hero-logo-text .title { font-size: 17px; font-weight: 700; }
+  .mw-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+  }
+  .mw-orb {
+    width: 18px; height: 18px;
+    background: linear-gradient(135deg, #28BBBB, #B627A1);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .hero-title {
+    text-align: center;
+    padding: 12px 0 20px;
+  }
+  .hero-title .overline {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 6px;
+  }
+  .hero-title h1 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .hero-title h1 span { color: var(--asean-gold); }
+  .hero-title .subtitle {
+    font-size: 13px;
+    opacity: 0.75;
+    margin-top: 4px;
+  }
+
+  /* ─── HERO KPI STRIP ─── */
+  .hero-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.15);
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin-top: 12px;
+  }
+  .kpi-cell {
+    background: rgba(0,0,0,0.25);
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .kpi-cell .kpi-num {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--asean-gold);
+    line-height: 1;
+  }
+  .kpi-cell .kpi-label {
+    font-size: 10px;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* ─── ALERT BANNER ─── */
+  .alert-banner {
+    background: linear-gradient(90deg, #8b0000, #d0021b);
+    color: #fff;
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .alert-banner .icon { font-size: 18px; }
+  .alert-banner .label {
+    background: rgba(255,255,255,0.2);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main { padding: 24px 32px; max-width: 1400px; margin: 0 auto; }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    background: var(--ph-blue-bg);
+    border-top: 3px solid var(--ph-blue);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: 0 0 6px 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header .sec-icon { font-size: 20px; }
+  .section-header .sec-title { font-size: 15px; font-weight: 700; color: var(--ph-blue-dark); }
+  .section-header .sec-sub { font-size: 11px; color: var(--ink-mid); }
+
+  /* ─── GRID LAYOUTS ─── */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 28px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 28px; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--bg-white);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-mid);
+    margin-bottom: 8px;
+  }
+
+  /* ─── HIGHLIGHT CARDS ─── */
+  .highlight-card {
+    background: var(--bg-white);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--ph-blue);
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .highlight-card .hc-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .highlight-card .hc-tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ph-blue);
+  }
+  .highlight-card .hc-date {
+    font-size: 10px;
+    color: var(--ink-light);
+  }
+  .highlight-card .hc-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .highlight-card .hc-body {
+    font-size: 12px;
+    color: var(--ink-mid);
+    line-height: 1.55;
+  }
+  .highlight-card .hc-sources {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .source-chip {
+    background: var(--ph-blue-bg);
+    color: var(--ph-blue-dark);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  /* ─── RISK CARDS ─── */
+  .risk-card {
+    background: var(--bg-white);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .risk-card.critical { border-top: 3px solid var(--red); }
+  .risk-card.high { border-top: 3px solid var(--amber); }
+  .risk-card.medium { border-top: 3px solid #1a7a4a; }
+
+  .risk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .risk-badge.critical { background: var(--red-pale); color: var(--red); }
+  .risk-badge.high { background: var(--amber-pale); color: var(--amber); }
+  .risk-badge.medium { background: var(--green-pale); color: var(--green); }
+  .risk-badge::before { content: '●'; font-size: 8px; }
+
+  .risk-card .risk-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .risk-card .risk-body {
+    font-size: 12px;
+    color: var(--ink-mid);
+    line-height: 1.55;
+  }
+  .risk-card .risk-action {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: var(--bg-page);
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--ink-mid);
+  }
+  .risk-card .risk-action strong { color: var(--ink); }
+
+  /* ─── AGENCY CARDS ─── */
+  .agency-card {
+    background: var(--bg-white);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .agency-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    background: var(--ph-blue-bg);
+  }
+  .agency-card .ag-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ph-blue-dark);
+    margin-bottom: 2px;
+  }
+  .agency-card .ag-acronym {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ph-blue);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .agency-card .ag-lead {
+    font-size: 11px;
+    color: var(--ink-mid);
+    margin-top: 4px;
+  }
+  .agency-card .ag-role {
+    font-size: 11px;
+    color: var(--ink-mid);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .agency-card .ag-status {
+    display: inline-block;
+    background: var(--ph-blue-bg);
+    color: var(--ph-blue);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-top: 6px;
+  }
+
+  /* ─── OUTCOMES STRIP ─── */
+  .outcomes-strip {
+    background: var(--ph-blue);
+    color: #fff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .outcomes-strip .out-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    margin-bottom: 10px;
+  }
+  .outcomes-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .outcome-item {
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .outcome-item .oi-icon { font-size: 18px; margin-bottom: 4px; }
+  .outcome-item .oi-label { opacity: 0.75; font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; }
+
+  /* ─── WATCH SECTION ─── */
+  .watch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .watch-item {
+    background: var(--bg-white);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    border-left: 4px solid transparent;
+  }
+  .watch-item.urgent { border-left-color: var(--red); }
+  .watch-item.amplify { border-left-color: var(--green); }
+  .watch-item.monitor { border-left-color: #1555a0; }
+
+  .watch-item .wi-rag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 5px;
+  }
+  .watch-item.urgent .wi-rag { color: var(--red); }
+  .watch-item.amplify .wi-rag { color: var(--green); }
+  .watch-item.monitor .wi-rag { color: #1555a0; }
+  .watch-item .wi-title { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .watch-item .wi-desc { font-size: 11px; color: var(--ink-mid); }
+
+  /* ─── SENTIMENT BAR ─── */
+  .sentiment-row { display: flex; gap: 4px; height: 8px; border-radius: 4px; overflow: hidden; margin: 8px 0; }
+  .s-pos { background: var(--green); }
+  .s-neu { background: #ccc; }
+  .s-neg { background: var(--red); }
+  .sentiment-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--ink-mid);
+    margin-top: 4px;
+  }
+
+  /* ─── STATS ROW ─── */
+  .stats-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: var(--ph-blue-bg);
+    border-radius: 6px;
+    padding: 6px 12px;
+    text-align: center;
+    min-width: 80px;
+  }
+  .stat-chip .sc-num { font-size: 18px; font-weight: 800; color: var(--ph-blue-dark); line-height: 1; }
+  .stat-chip .sc-label { font-size: 9px; color: var(--ink-mid); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 2px; }
+
+  /* ─── TOPIC TAGS ─── */
+  .topic-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .topic-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-page);
+    color: var(--ink-mid);
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: #1a1a1a;
+    color: #888;
+    padding: 14px 32px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 3px solid var(--ph-blue);
+  }
+  .footer .mw-logo-small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #aaa;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .mw-logo-dot {
+    width: 14px; height: 14px;
+    background: linear-gradient(135deg, #28BBBB, #1C7070);
+    border-radius: 50%;
+  }
+  .footer .classified-label {
+    background: #8b0000;
+    color: #ffd;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Divider */
+  .sec-divider { margin: 8px 0 20px; border: none; border-top: 1px solid var(--border); }
+
+  /* Label pill */
+  .label-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .label-pill.blue { background: var(--ph-blue-bg); color: var(--ph-blue-dark); }
+  .label-pill.gold { background: #fffbe6; color: var(--ph-gold-dark); }
+  .label-pill.red { background: var(--red-pale); color: var(--red); }
+
+  .full-span { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+
+<!-- UTILITY BAR -->
+<div class="utility-bar">
+  <div class="left">
+    <span class="flag">🇵🇭</span>
+    <span class="dept">Republic of the Philippines — Office of the President / DFA</span>
+    <span class="util-pill">Official Use Only</span>
+    <span class="util-pill live">⬤ Live</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <span>Media Intelligence Dashboard</span>
+    <span class="util-pill">ASEAN Summit 2026</span>
+    <span>Generated: 16 June 2026, 11:00 PHT</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-top">
+    <div class="hero-logo">
+      <div class="ph-seal">🌟</div>
+      <div class="hero-logo-text">
+        <div class="org">Philippines · ASEAN Chair 2026</div>
+        <div class="title">Media Intelligence Dashboard</div>
+      </div>
+    </div>
+    <div class="mw-badge">
+      <div class="mw-orb"></div>
+      Powered by Meltwater Mira
+    </div>
+  </div>
+
+  <div class="hero-title">
+    <div class="overline">Real-time Media Monitoring · 15–16 June 2026</div>
+    <h1>ASEAN Summit 2026 — <span>Philippines Intelligence Brief</span></h1>
+    <div class="subtitle">ASEAN-Russia Commemorative Summit · Kazan, Russia · 49th ASEAN Summit Preparation · Philippines as ASEAN Chair</div>
+  </div>
+
+  <!-- KPI Strip -->
+  <div class="hero-kpi-strip">
+    <div class="kpi-cell">
+      <div class="kpi-num">47+</div>
+      <div class="kpi-label">Active stories tracked</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">8</div>
+      <div class="kpi-label">PH agencies involved</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">3</div>
+      <div class="kpi-label">Critical risk flags</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-num">35+</div>
+      <div class="kpi-label">Years ASEAN-Russia partnership</div>
+    </div>
+  </div>
+</div>
+
+<!-- ALERT BANNER -->
+<div class="alert-banner">
+  <span class="icon">⚠</span>
+  <span class="label">Active Watch</span>
+  Myanmar crisis engagement + South China Sea maritime tensions + Geopolitical pressure from major-power competition remain active monitoring priorities for the Philippine delegation.
+</div>
+
+<div class="main">
+
+  <!-- ─── SECTION 1: HIGHLIGHTS ─── -->
+  <div class="section-header">
+    <span class="sec-icon">⭐</span>
+    <div>
+      <div class="sec-title">Key Highlights & Summit Developments</div>
+      <div class="sec-sub">Top stories and diplomatic milestones — 15–16 June 2026</div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+
+    <div class="highlight-card">
+      <div class="hc-meta">
+        <span class="hc-tag">🔵 Bilateral</span>
+        <span class="hc-date">15–16 Jun 2026</span>
+      </div>
+      <div class="hc-title">Marcos-Putin Bilateral: Energy, Nuclear & Food Security</div>
+      <div class="hc-body">President Ferdinand Marcos Jr. meets Russian President Vladimir Putin at the ASEAN-Russia Commemorative Summit in Kazan. Discussions focus on energy security, food security, nuclear energy cooperation, and oil supply diversification amid Middle East tensions. The meeting also marks 50 years of Philippines-Russia diplomatic relations.</div>
+      <div class="hc-sources">
+        <span class="source-chip">ABS-CBN</span>
+        <span class="source-chip">BusinessWorld</span>
+        <span class="source-chip">PhilStar</span>
+        <span class="source-chip">Manila Times</span>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hc-meta">
+        <span class="hc-tag">🟡 Strategic</span>
+        <span class="hc-date">15–16 Jun 2026</span>
+      </div>
+      <div class="hc-title">Philippines Leads ASEAN-Russia Commemorative Summit as Chair</div>
+      <div class="hc-body">As ASEAN Chair for 2026, the Philippines is co-chairing the Commemorative Summit in Kazan. Key outcome documents expected: the Kazan Declaration 2026 and ASEAN-Russia Comprehensive Plan of Action 2026–2030 — covering energy, digitalization, food security, tourism, education, and scientific cooperation.</div>
+      <div class="hc-sources">
+        <span class="source-chip">MSN Philippines</span>
+        <span class="source-chip">Balita</span>
+        <span class="source-chip">Tribune</span>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hc-meta">
+        <span class="hc-tag">🟢 Cooperation</span>
+        <span class="hc-date">10–16 Jun 2026</span>
+      </div>
+      <div class="hc-title">ASEAN Maritime Leaders' Declaration Adopted</div>
+      <div class="hc-body">ASEAN leaders adopted the ASEAN Maritime Leaders' Declaration, reaffirming the bloc's commitment to maritime cooperation, rules-based order, and addressing multidimensional maritime challenges. The Philippines as chair spearheaded language on sovereignty, dialogue, and trust-building mechanisms across disputed waters.</div>
+      <div class="hc-sources">
+        <span class="source-chip">Newswatchplus</span>
+        <span class="source-chip">VOV English</span>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hc-meta">
+        <span class="hc-tag">🔵 Energy</span>
+        <span class="hc-date">11 Jun 2026</span>
+      </div>
+      <div class="hc-title">DOE Secretary Garin Explores Russia Energy Transition Deal</div>
+      <div class="hc-body">Department of Energy Secretary Sharon Garin is actively exploring cooperation with Russia on energy transition, fuel diversification, and nuclear energy as part of the Philippines' long-term energy resilience strategy. This bilateral track forms a key economic pillar of the Kazan summit for the Philippine delegation.</div>
+      <div class="hc-sources">
+        <span class="source-chip">Manila Bulletin</span>
+        <span class="source-chip">DOE PH</span>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hc-meta">
+        <span class="hc-tag">🟢 Regional</span>
+        <span class="hc-date">10 Jun 2026</span>
+      </div>
+      <div class="hc-title">ASEAN Renews Nuclear-Free Region Push Amid Geopolitical Competition</div>
+      <div class="hc-body">At the summit, ASEAN renewed its call for a nuclear-free Southeast Asia — reinforcing the Treaty of Amity and Cooperation. The Philippines is emphasizing regional peace, maritime cooperation, food and energy resilience, and digital transformation as core pillars of its ASEAN Chair agenda.</div>
+      <div class="hc-sources">
+        <span class="source-chip">Newswatchplus</span>
+        <span class="source-chip">PIA</span>
+      </div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hc-meta">
+        <span class="hc-tag">🟡 Forward</span>
+        <span class="hc-date">Upcoming</span>
+      </div>
+      <div class="hc-title">49th ASEAN Summit (November 2026) — Philippines Prepares to Host</div>
+      <div class="hc-body">The Philippines is accelerating preparations for the 49th ASEAN Summit to be held in the Philippines in November 2026. The ASEAN Business Advisory Council and the First Lady's office are coordinating logistics, with DFA Senior Officials' Meetings already underway to consolidate agenda priorities.</div>
+      <div class="hc-sources">
+        <span class="source-chip">PIA</span>
+        <span class="source-chip">ASEAN Secretariat</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── EXPECTED OUTCOMES ─── -->
+  <div class="outcomes-strip">
+    <div class="out-title">Expected Summit Outcomes — Kazan Declaration 2026</div>
+    <div class="outcomes-list">
+      <div class="outcome-item">
+        <div class="oi-icon">⚡</div>
+        <div class="oi-label">Energy & Nuclear</div>
+        Cooperation framework on fuel diversification, nuclear energy, and renewable energy transition between PH-Russia-ASEAN
+      </div>
+      <div class="outcome-item">
+        <div class="oi-icon">🌾</div>
+        <div class="oi-label">Food Security</div>
+        Regional food supply chain resilience plan; addressing Middle East crisis impact on Southeast Asian food imports
+      </div>
+      <div class="outcome-item">
+        <div class="oi-icon">🤝</div>
+        <div class="oi-label">Strategic Partnership</div>
+        ASEAN-Russia Comprehensive Plan of Action 2026–2030 covering digital, humanitarian, science & technology cooperation
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 2: GOVERNMENT OFFICES ─── -->
+  <div class="section-header">
+    <span class="sec-icon">🏛️</span>
+    <div>
+      <div class="sec-title">Philippine Government Offices & Agencies Involved</div>
+      <div class="sec-sub">Delegation structure and agency roles at ASEAN Summit 2026</div>
+    </div>
+  </div>
+
+  <div class="grid-4" style="margin-bottom:8px;">
+
+    <div class="agency-card">
+      <div class="agency-icon">🌐</div>
+      <div>
+        <div class="ag-acronym">DFA</div>
+        <div class="ag-name">Dept. of Foreign Affairs</div>
+        <div class="ag-lead">Sec. Ma. Theresa Lazaro<br>Usec. Leo M. Herrera-Lim<br>Asst. Sec. Dominic Xavier Imperial</div>
+        <div class="ag-role">Leads ASEAN Senior Officials' Meeting; heads PH delegation; drives summit agenda and outcome document negotiations</div>
+        <span class="ag-status">🟢 Lead Agency</span>
+      </div>
+    </div>
+
+    <div class="agency-card">
+      <div class="agency-icon">🏭</div>
+      <div>
+        <div class="ag-acronym">DOE</div>
+        <div class="ag-name">Dept. of Energy</div>
+        <div class="ag-lead">Sec. Sharon Garin</div>
+        <div class="ag-role">Leads energy bilateral track with Russia; exploring nuclear energy and fuel diversification cooperation deals</div>
+        <span class="ag-status">🔵 Active Bilateral</span>
+      </div>
+    </div>
+
+    <div class="agency-card">
+      <div class="agency-icon">💼</div>
+      <div>
+        <div class="ag-acronym">DTI</div>
+        <div class="ag-name">Dept. of Trade & Industry</div>
+        <div class="ag-lead">Secretary (delegation member)</div>
+        <div class="ag-role">Joins presidential delegation for trade and economic discussions with ASEAN partners and Russia</div>
+        <span class="ag-status">🔵 In Delegation</span>
+      </div>
+    </div>
+
+    <div class="agency-card">
+      <div class="agency-icon">🌾</div>
+      <div>
+        <div class="ag-acronym">DA / NTA</div>
+        <div class="ag-name">Dept. of Agriculture / National Tobacco Admin.</div>
+        <div class="ag-lead">Relevant undersecretaries</div>
+        <div class="ag-role">Addressing food security, illicit tobacco trade, and cross-border regulatory enforcement with ASEAN partners</div>
+        <span class="ag-status">🟡 Support Role</span>
+      </div>
+    </div>
+
+    <div class="agency-card">
+      <div class="agency-icon">🏥</div>
+      <div>
+        <div class="ag-acronym">IATF</div>
+        <div class="ag-name">Inter-Agency Task Force</div>
+        <div class="ag-lead">Multi-agency coordination body</div>
+        <div class="ag-role">Coordinates summit-related public health, safety, and logistical activities across government agencies</div>
+        <span class="ag-status">🟡 Coordination</span>
+      </div>
+    </div>
+
+    <div class="agency-card">
+      <div class="agency-icon">👮</div>
+      <div>
+        <div class="ag-acronym">PNP / DILG</div>
+        <div class="ag-name">Philippine National Police / Dept. of Interior</div>
+        <div class="ag-lead">PNP Chief & DILG Secretary</div>
+        <div class="ag-role">Summit security operations, logistics, enforcement, and law and order during ASEAN-related events in PH</div>
+        <span class="ag-status">🔵 Security Lead</span>
+      </div>
+    </div>
+
+    <div class="agency-card">
+      <div class="agency-icon">⚖️</div>
+      <div>
+        <div class="ag-acronym">DOJ / BOC</div>
+        <div class="ag-name">Dept. of Justice / Bureau of Customs</div>
+        <div class="ag-lead">Agency heads</div>
+        <div class="ag-role">Cross-border regulatory discussions, customs enforcement, and legal frameworks for ASEAN trade agreements</div>
+        <span class="ag-status">🟡 Support Role</span>
+      </div>
+    </div>
+
+    <div class="agency-card">
+      <div class="agency-icon">👑</div>
+      <div>
+        <div class="ag-acronym">PBBM / OOP</div>
+        <div class="ag-name">Office of the President</div>
+        <div class="ag-lead">President Ferdinand Marcos Jr.</div>
+        <div class="ag-role">Co-chairs ASEAN-Russia Commemorative Summit; leads all bilateral meetings; sets PH ASEAN Chair 2026 priorities</div>
+        <span class="ag-status">🟢 Head of Delegation</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Sentiment & Media Stats Row -->
+  <div class="card" style="margin-bottom:28px;">
+    <div class="card-title">Philippine Government Coverage — Sentiment & Media Engagement</div>
+    <div class="stats-row">
+      <div class="stat-chip"><div class="sc-num">62%</div><div class="sc-label">Positive</div></div>
+      <div class="stat-chip"><div class="sc-num">25%</div><div class="sc-label">Neutral</div></div>
+      <div class="stat-chip"><div class="sc-num">13%</div><div class="sc-label">Risk/Neg</div></div>
+      <div class="stat-chip"><div class="sc-num">47+</div><div class="sc-label">Stories</div></div>
+      <div class="stat-chip"><div class="sc-num">9</div><div class="sc-label">Sources</div></div>
+    </div>
+    <div class="sentiment-row">
+      <div class="s-pos" style="flex:62"></div>
+      <div class="s-neu" style="flex:25"></div>
+      <div class="s-neg" style="flex:13"></div>
+    </div>
+    <div class="sentiment-labels">
+      <span>62% Positive coverage</span>
+      <span>25% Neutral</span>
+      <span>13% Risk/Critical</span>
+    </div>
+    <div class="topic-tags">
+      <span class="topic-tag">Energy Security</span>
+      <span class="topic-tag">Food Security</span>
+      <span class="topic-tag">Nuclear Cooperation</span>
+      <span class="topic-tag">ASEAN Chair</span>
+      <span class="topic-tag">Bilateral Diplomacy</span>
+      <span class="topic-tag">Maritime Declaration</span>
+      <span class="topic-tag">Myanmar Crisis</span>
+      <span class="topic-tag">South China Sea</span>
+      <span class="topic-tag">Russia-ASEAN Partnership</span>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 3: RISKS & CRISIS ─── -->
+  <div class="section-header" style="border-top-color: var(--ph-red);">
+    <span class="sec-icon">⚠️</span>
+    <div>
+      <div class="sec-title" style="color: var(--ph-red);">Risks, Issues & Potential Crisis Watch</div>
+      <div class="sec-sub">Active threats, controversies and geopolitical vulnerabilities requiring monitoring — June 2026</div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+
+    <div class="risk-card critical">
+      <span class="risk-badge critical">Critical</span>
+      <div class="risk-title">Myanmar Crisis — ASEAN Divided on Engagement Strategy</div>
+      <div class="risk-body">ASEAN member states remain deeply divided over how to engage Myanmar's military regime. While some advocate continued pressure, others are pursuing pragmatic diplomatic channels. This fractures ASEAN solidarity and undermines the bloc's unified crisis management posture — potentially embarrassing the Philippines as chair.</div>
+      <div class="risk-action"><strong>PH Action:</strong> DFA Secretary Lazaro is engaging Myanmar ethnic groups and member states — ensure PH is not seen as breaking consensus or enabling military legitimization.</div>
+    </div>
+
+    <div class="risk-card critical">
+      <span class="risk-badge critical">Critical</span>
+      <div class="risk-title">South China Sea — Maritime Sovereignty Tensions</div>
+      <div class="risk-body">Maritime disputes remain a central pressure point despite adoption of the Maritime Leaders' Declaration. The Philippines' dual role as ASEAN Chair and direct claimant in SCS disputes creates a complex balancing act. Any perceived compromise on PH sovereignty claims could trigger domestic political backlash and media scrutiny.</div>
+      <div class="risk-action"><strong>PH Action:</strong> Maintain clear public messaging that the Maritime Declaration upholds UNCLOS principles. Monitor for Chinese government counter-narratives in regional media.</div>
+    </div>
+
+    <div class="risk-card critical">
+      <span class="risk-badge critical">Critical</span>
+      <div class="risk-title">Marcos-Putin Meeting — Perception Risk & Western Ally Blowback</div>
+      <div class="risk-body">President Marcos' bilateral meeting with Putin in Kazan risks negative framing from Western media and allies — particularly the US and EU — who may portray the Philippines as normalizing relations with Russia amid the Ukraine war. This could strain the US-PH Mutual Defense Treaty relationship and trigger reputational risks diplomatically.</div>
+      <div class="risk-action"><strong>PH Action:</strong> DFA should issue proactive messaging framing the meeting as ASEAN multilateral context and energy/food security necessity — not a bilateral geopolitical alignment.</div>
+    </div>
+
+    <div class="risk-card high">
+      <span class="risk-badge high">High</span>
+      <div class="risk-title">Middle East Crisis — Energy & Food Supply Chain Disruption Risk</div>
+      <div class="risk-body">The ongoing Middle East conflict is creating direct pressure on regional energy prices and food supply chains. The Philippines is highly exposed to fuel import dependency. Any escalation could spike domestic inflation and destabilize food security — a key summit concern being urgently addressed with Russia on oil and nuclear alternatives.</div>
+      <div class="risk-action"><strong>PH Action:</strong> DOE and DA to fast-track energy and food cooperation MOUs from the Kazan summit for domestic resilience.</div>
+    </div>
+
+    <div class="risk-card high">
+      <span class="risk-badge high">High</span>
+      <div class="risk-title">Major-Power Competition — ASEAN Strategic Autonomy Under Threat</div>
+      <div class="risk-body">Intensifying US-China-Russia competition is pressuring ASEAN member states to take sides, risking bloc fragmentation. Economic fragmentation and supply chain disruptions are already visible. The Philippines, as chair, faces the risk of being seen as pulling ASEAN closer to Russia or the West — any perception of bias undermines PH leadership credibility.</div>
+      <div class="risk-action"><strong>PH Action:</strong> Maintain ASEAN centrality narrative across all official communications. Avoid bilateral language that signals alignment over multilateralism.</div>
+    </div>
+
+    <div class="risk-card high">
+      <span class="risk-badge high">High</span>
+      <div class="risk-title">Nuclear Energy Cooperation — Domestic Public Opposition Risk</div>
+      <div class="risk-body">DOE Secretary Garin's exploration of nuclear energy cooperation with Russia is proceeding — but domestic public sentiment in the Philippines remains cautious on nuclear energy given historical concerns (Bataan Nuclear Power Plant legacy). Media narratives framing Russia nuclear deals negatively could trigger public backlash ahead of the 49th Summit.</div>
+      <div class="risk-action"><strong>PH Action:</strong> Monitor domestic social media sentiment on nuclear energy. DOE to prepare proactive public communication on safety standards and economic benefits.</div>
+    </div>
+
+    <div class="risk-card medium">
+      <span class="risk-badge medium">Monitor</span>
+      <div class="risk-title">Illicit Tobacco & Cross-Border Trade Enforcement Gaps</div>
+      <div class="risk-body">ASEAN-level discussions on illicit tobacco trade (involving NTA, DA, DOJ, Bureau of Customs) highlight ongoing enforcement gaps across member states. Inconsistent regulatory frameworks across ASEAN risk undermining PH's trade compliance reputation and revenue collection goals — particularly on tobacco and agricultural imports.</div>
+      <div class="risk-action"><strong>PH Action:</strong> NTA and BOC to monitor press narratives around illicit trade enforcement and ensure PH position on ASEAN regulatory harmonization is publicly communicated.</div>
+    </div>
+
+    <div class="risk-card medium">
+      <span class="risk-badge medium">Monitor</span>
+      <div class="risk-title">ASEAN Future Forum — Expectations Gap Risk</div>
+      <div class="risk-body">The ASEAN Future Forum 2026 has raised high expectations for resilience, inclusive growth, and people-centered governance. If the Kazan summit and 49th Summit produce only broad statements without concrete implementation timelines, the PH chairmanship risks being criticized as lacking tangible outcomes — especially on digital transformation and climate resilience.</div>
+      <div class="risk-action"><strong>PH Action:</strong> Ensure outcome documents from Kazan are followed by measurable action plans before November 2026 to sustain credibility of PH's ASEAN leadership.</div>
+    </div>
+
+    <div class="risk-card medium">
+      <span class="risk-badge medium">Monitor</span>
+      <div class="risk-title">Vietnam's Growing Bridging Role — PH Chair Positioning</div>
+      <div class="risk-body">Vietnam is emerging as a strong facilitator of ASEAN-Russia relations, with its role as coordinating country for 2027–2030 gaining media attention. While not a crisis, strong Vietnamese media positioning at the Kazan summit could reduce visibility of Philippine leadership as ASEAN Chair — a narrative management risk for the DFA communications team.</div>
+      <div class="risk-action"><strong>PH Action:</strong> DFA communications to ensure Filipino media coverage emphasizes PH co-chair role and bilateral wins from the Marcos-Putin meeting.</div>
+    </div>
+
+  </div>
+
+  <!-- ─── SECTION 4: WHAT TO WATCH ─── -->
+  <div class="section-header">
+    <span class="sec-icon">🔭</span>
+    <div>
+      <div class="sec-title">What to Watch — Forward Triggers & Upcoming Actions</div>
+      <div class="sec-sub">Immediate actions, amplification opportunities and monitoring priorities</div>
+    </div>
+  </div>
+
+  <div class="watch-grid">
+
+    <div class="watch-item urgent">
+      <div class="wi-rag">🔴 Urgent — Act Now</div>
+      <div class="wi-title">DFA Western Media Response — Putin Meeting Framing</div>
+      <div class="wi-desc">Issue proactive messaging positioning the Marcos-Putin bilateral within ASEAN multilateral context before Western media narratives dominate the news cycle.</div>
+    </div>
+
+    <div class="watch-item urgent">
+      <div class="wi-rag">🔴 Urgent — Monitor</div>
+      <div class="wi-title">Myanmar Engagement — Watch ASEAN Consensus Language</div>
+      <div class="wi-desc">Track summit communiqué language on Myanmar closely. Any statement perceived as softening ASEAN pressure could generate domestic and international backlash against the PH chairmanship.</div>
+    </div>
+
+    <div class="watch-item urgent">
+      <div class="wi-rag">🔴 Urgent — Coordinate</div>
+      <div class="wi-title">South China Sea — Domestic Narrative Protection</div>
+      <div class="wi-desc">Monitor Chinese state media and regional outlets for counter-narratives on the Maritime Declaration. DFA to prepare rapid response for any framing that downplays PH sovereignty positions.</div>
+    </div>
+
+    <div class="watch-item amplify">
+      <div class="wi-rag">🟢 Amplify Now</div>
+      <div class="wi-title">Kazan Declaration — Promote PH Energy Security Wins</div>
+      <div class="wi-desc">Once signed, amplify the Kazan Declaration 2026 outcomes on energy and food security as concrete PH ASEAN Chair deliverables. Tie to domestic economic benefit messaging for Filipino audiences.</div>
+    </div>
+
+    <div class="watch-item amplify">
+      <div class="wi-rag">🟢 Amplify Now</div>
+      <div class="wi-title">50 Years PH-Russia Diplomatic Relations</div>
+      <div class="wi-desc">Leverage the bilateral milestone narrative to position the summit as a long-standing relationship deepening — not a new geopolitical alignment. Strong for domestic and ASEAN regional media.</div>
+    </div>
+
+    <div class="watch-item amplify">
+      <div class="wi-rag">🟢 Amplify Now</div>
+      <div class="wi-title">49th ASEAN Summit Preview — Build Anticipation</div>
+      <div class="wi-desc">Use Kazan summit momentum to build anticipation for the 49th ASEAN Summit in the Philippines (November 2026). Promote PH as the premier ASEAN host and regional multilateralism champion.</div>
+    </div>
+
+    <div class="watch-item monitor">
+      <div class="wi-rag">🔵 Monitor</div>
+      <div class="wi-title">Nuclear Energy Public Sentiment — Philippines</div>
+      <div class="wi-desc">Track domestic social media and news coverage on Russia nuclear energy discussions. Prepare DOE communications if public opposition narratives begin to gain traction.</div>
+    </div>
+
+    <div class="watch-item monitor">
+      <div class="wi-rag">🔵 Monitor</div>
+      <div class="wi-title">ASEAN Future Forum Outcome Implementation</div>
+      <div class="wi-desc">Watch for civil society and media coverage assessing whether ASEAN Future Forum commitments on resilience and inclusive growth are being operationalized ahead of November 2026 summit.</div>
+    </div>
+
+    <div class="watch-item monitor">
+      <div class="wi-rag">🔵 Watch — November 2026</div>
+      <div class="wi-title">49th ASEAN Summit Logistics & Security Planning</div>
+      <div class="wi-desc">DILG, PNP, IATF coordination for hosting the 49th ASEAN Summit must accelerate. Monitor media coverage of preparations and address any logistics concerns early to protect PH host reputation.</div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    Prepared by the DFA Media Monitoring Unit in coordination with the Office of the President · Based on Meltwater Mira live data · Coverage: 10–16 June 2026
+    <br>This report is generated by AI and must be reviewed and verified by authorized personnel prior to any official action or distribution.
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+    <div class="mw-logo-small">
+      <div class="mw-logo-dot"></div>
+      Meltwater Mira Intelligence
+    </div>
+    <span class="classified-label">Official Use Only</span>
+  </div>
+</div>
+
+</body>
+</html>
